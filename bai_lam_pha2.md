@@ -5,7 +5,7 @@
 - **Lớp:** CNTT6
 - **Link repository:** https://github.com/Session02/HCM_K25_CNTT6_CTDL-GT_H01
 - **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):** Claude
-- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:**
+- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:**https://claude.ai/share/cbc83c59-1deb-43d5-a808-cb716a778e84
 
 ## 4.6. Hội viên rời hàng chờ
 
