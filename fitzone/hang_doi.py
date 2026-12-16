@@ -52,9 +52,11 @@ class LinkedQueue:
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
         # HOAN_THIEN
         if self.head is None:
-            raise IndexError ("Danh sách rỗng!")
+            raise IndexError("hàng đợi rỗng")
         value = self.head.value
         self.head = self.head.next
+        if self.head is None:       # vừa lấy phần tử cuối cùng -> tail cũng phải về None
+            self.tail = None
         self._size -= 1
         return value
 
@@ -67,7 +69,18 @@ class LinkedQueue:
         """PHA 2 (Mục 4.6). Hội viên có mã hội viên value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
         # PHA_2
-
-
-
-    
+        truoc = None
+        hien_tai = self.head
+        while hien_tai is not None and hien_tai.value != value:
+            truoc = hien_tai
+            hien_tai = hien_tai.next
+        if hien_tai is None:                # không có value trong hàng (kể cả hàng rỗng)
+            return False
+        if truoc is None:                   # node cần bỏ là node đầu
+            self.head = hien_tai.next
+        else:
+            truoc.next = hien_tai.next
+        if hien_tai is self.tail:           # node cần bỏ là node cuối -> lùi tail về node đứng trước
+            self.tail = truoc
+        self._size -= 1
+        return True

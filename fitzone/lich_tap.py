@@ -26,9 +26,8 @@ class ArrayStack:
         return len(self._items)
 
     def clear(self):
-            # HOAN_THIEN
-            self.head = None
-            self._size = 0
+        # HOAN_THIEN
+        self._items = []
 
 
 class LichTap:

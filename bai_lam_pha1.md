@@ -3,17 +3,17 @@
 - **Mã đề:** 06
 - **Họ tên:** Trần Tuấn Minh
 - **Lớp:** CNTT6
-- **Link repository:**
-- **Hệ điều hành (Windows/macOS):**
-- **Phiên bản Python (gõ `python --version`):**
+- **Link repository:** https://github.com/Session02/HCM_K25_CNTT6_CTDL-GT_H01
+- **Hệ điều hành (Windows/macOS):** Windows
+- **Phiên bản Python (gõ `python --version`):** Python 3.14
 
 ## 4.1. Phân tích độ phức tạp
 
 | Hàm | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu) |
 |---|---|---|
 | tim_hoi_vien |O(n) |Duyệt n phần tử trong vòng lặp. |
-| loc_trung |O(n) |Duyệt n phần tử trong vòng lặp và kiểm tra trùng. |
-| goi_het |O(n) |Duyệt n phần tử trong vòng lặp. |
+| loc_trung |O(n²) |Vòng lặp n lần, mỗi lần `not in ket_qua` quét tuyến tính list kết quả (tối đa n phần tử). |
+| goi_het |O(n²) |Vòng lặp n lần, mỗi lần `ds_cho.pop(0)` phải dồn cả list lên nên tốn O(n). |
 
 ## 4.2. Hàng hội viên chờ dùng máy
 
@@ -45,17 +45,16 @@
 ### b) Mã làm hàm la_doi_xung lỗi
 
 ```text
-(Ghi mã đã thử vào đây – xoá dòng này)
-
+from de_quy import la_doi_xung
+print(la_doi_xung("abba"))
 ```
 
 ### b) Tên lỗi Python báo
 
 ```text
-(Dán dòng lỗi cuối cùng vào đây – xoá dòng này)
-
+IndexError: string index out of range
 ```
 
 ### b) Nguyên nhân
 
-(Viết 1-2 câu – xoá dòng này)
+Mã độ dài chẵn bị cắt ma[1:-1] đến chuỗi rỗng "" (độ dài 0), nhưng điều kiện dừng chỉ kiểm tra `len(ma) == 1` nên không dừng, rồi `ma[0]` trên chuỗi rỗng gây IndexError. Sửa thành `len(ma) <= 1`.
